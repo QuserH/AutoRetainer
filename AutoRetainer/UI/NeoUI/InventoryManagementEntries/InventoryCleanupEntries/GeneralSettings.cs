@@ -36,11 +36,14 @@ public class GeneralSettings : InventoryManagementBase
                 ImGuiEx.RadioButtonBool("分解", "跳过", ref InventoryCleanupCommon.SelectedPlan.IMEnableItemDesynthesisFromArmory, true);
             })
             .Unindent()
-            .Checkbox($"启用右键菜单整合", () => ref InventoryCleanupCommon.SelectedPlan.IMEnableContextMenu)
-            .Checkbox($"允许从兵装库出售/丢弃物品", () => ref InventoryCleanupCommon.SelectedPlan.AllowSellFromArmory)
-            .Checkbox("多角色模式下将符合条件的物品放入置衣柜", () => ref InventoryCleanupCommon.SelectedPlan.EnableCabinetAutoDelivery, "不在置衣柜中的物品将被放入其中。符合条件的物品也将被排除在丢弃、分解、存放至雇员或上交大国防联军之外（仅在多角色模式运行时）。此操作将在多角色模式专家交付之前触发。")
-            .Checkbox("多角色模式下将符合条件的物品放入投影柜（需要 Glamour Log 插件）", () => ref InventoryCleanupCommon.SelectedPlan.EnableMirageAutoDelivery)
-            .Checkbox($"演示模式", () => ref InventoryCleanupCommon.SelectedPlan.IMDry, "不实际出售/丢弃物品，仅在聊天窗口显示哪些物品将被处理")
+            .Checkbox($"Enable context menu integration", () => ref InventoryCleanupCommon.SelectedPlan.IMEnableContextMenu)
+            .Checkbox($"Allow selling/discarding items from Armory Chest", () => ref InventoryCleanupCommon.SelectedPlan.AllowSellFromArmory)
+            .Checkbox("Deliver eligible items into Armoire when in Multi Mode", () => ref InventoryCleanupCommon.SelectedPlan.EnableCabinetAutoDelivery, "Items that are not in Armoire will be delivered there. Eligible items also will be excluded from being discarded, desynthesed, entrusted to retainers or delivered into grand company (only while you are running multi mode). This will trigger before Multi Mode Expert Delivery.")
+            .Indent()
+            .Checkbox("Only deliver non-gear items", () => ref InventoryCleanupCommon.SelectedPlan.CabinetOnlyNonGear, help:"Items that actually have stats won't be deposited into armoire")
+            .Unindent()
+            .Checkbox("Deliver eligible items into glamour dresser while in Multi Mode (requires Glamour log plugin)", () => ref InventoryCleanupCommon.SelectedPlan.EnableMirageAutoDelivery)
+            .Checkbox($"Demo mode", () => ref InventoryCleanupCommon.SelectedPlan.IMDry, "Do not sell/discard items, instead print in chat what would be sold")
             ;
     }
 }
