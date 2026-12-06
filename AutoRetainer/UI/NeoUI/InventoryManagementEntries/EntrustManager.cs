@@ -85,10 +85,10 @@ public class EntrustManager : InventoryManagementBase
             ImGui.Checkbox("允许超过堆叠上限", ref selectedPlan.DuplicatesMultiStack);
             ImGuiEx.HelpMarker("允许在存放重复物品时，于所选雇员背包中建立该物品的新堆叠。");
             ImGui.Unindent();
-            ImGui.Checkbox("Allow entrusting from Armory Chest", ref selectedPlan.AllowEntrustFromArmory);
-            ImGui.Checkbox("Manual execution only", ref selectedPlan.ManualPlan);
-            ImGuiEx.HelpMarker("Mark this plan for manual execution only. This plan will only be processed upon manual \"Entrust Items\" button click and never automatically.");
-            ImGui.Checkbox("Exclude items present in protection list", ref selectedPlan.ExcludeProtected);
+            ImGui.Checkbox("允许从兵装库存放物品", ref selectedPlan.AllowEntrustFromArmory);
+            ImGui.Checkbox("仅限手动执行", ref selectedPlan.ManualPlan);
+            ImGuiEx.HelpMarker("将此计划标记为仅限手动执行。此计划只会在手动点击 \"存放物品\" 按钮时执行，绝不会自动运行。");
+            ImGui.Checkbox("排除存在于保护清单中的物品", ref selectedPlan.ExcludeProtected);
             ImGuiEx.Checkbox("Make this plan forced", ref selectedPlan.Forced, !selectedPlan.ManualPlan);
             if(selectedPlan.ManualPlan) selectedPlan.Forced = false;
             ImGuiEx.HelpMarker("Any forced plan will automatically run on ALL retainers after main plan (if exists). Manual plans can not be made forced.");
