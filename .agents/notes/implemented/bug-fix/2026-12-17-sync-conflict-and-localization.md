@@ -13,6 +13,7 @@ Status: implemented
 - 同步工作流改为普通 `git merge upstream/master --no-edit`；合并失败时列出冲突文件并以非零退出，不再自动选择上游版本，交由人工审核后再推送到 `master`。
 - 合并步骤检查 `pip`、`localize.py`、`patch_cn.py` 的退出码；任一失败立即中止，不提交半成品。
 - 在构建前增加幂等的 `localize.py` + `patch_cn.py` 重放步骤，覆盖 `push` 和手动构建不会走上游合并步骤的情况。
+- 工作流环境统一设置 `PYTHONUTF8=1` / `PYTHONIOENCODING=utf-8`，避免 Windows runner 以 CP1252 输出中文时 `localize.py` / `patch_cn.py` 在打印摘要处触发 `UnicodeEncodeError` 并退出 1。
 - `tools/patch_cn.py` 随上游新结构更新失效补丁，并补上 `AutoRetainerAPI` 中缺失的 `EntrustPlan.ExcludeItems` / `Forced`、`InventoryManagementSettings.CabinetOnlyNonGear` 字段。
 - `tools/zh-CN.json` 补入上游新增界面文本的中文翻译；调试区和纯占位/ID 字符串不纳入本轮。
 
