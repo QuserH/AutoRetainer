@@ -277,6 +277,10 @@ internal unsafe class Config
     public bool FullAutoGCDeliveryDeliverOnCeruleumExhaust = false;
     public int FullAutoGCDeliveryDeliverOnCeruleumLessThan = 400;
     public int FullAutoGCDeliveryDeliverOnFcPointsLessThan = 5000;
+    public float GCHandinDelayMinSeconds = 0;
+    public float GCHandinDelayMaxSeconds = 0;
+    public float GCExchangeDelayMinSeconds = 0;
+    public float GCExchangeDelayMaxSeconds = 0;
     public bool FullAutoGCDeliveryBuyBuffFCAction = false;
     public bool VendorItemAfterVoyage = false;
 

@@ -11,8 +11,8 @@ public class MultiModeCommon : NeoUIEntry
         .Checkbox("允许进入共享房屋", () => ref C.SharedHET)
         .Checkbox("即使多角色模式禁用也尝试在登录时进入房屋", () => ref C.HETWhenDisabled)
         .Checkbox("当已在传唤铃旁时禁止传送或进入房屋", () => ref C.NoTeleportHetWhenNextToBell)
-        .Checkbox("Never enter houses on characters that do not have neither retainers nor deployables enabled", () => ref C.NoHetWhenNothingEnabled)
-        .Checkbox("Do not try to auto-enter houses when enabling multi mode", () => ref C.MultiHETOnEnable, "If you don't have teleportation options enabled you will have problems")
+        .Checkbox("对未启用雇员或远航探索的角色，绝不进入房屋", () => ref C.NoHetWhenNothingEnabled)
+        .Checkbox("启用多角色模式时不要尝试自动进入房屋", () => ref C.MultiHETOnEnable, "如果未启用传送选项，将会出现问题")
 
         .Section("游戏启动")
         .Checkbox($"游戏启动时启用多角色模式", () => ref C.MultiAutoStart)
@@ -38,7 +38,7 @@ public class MultiModeCommon : NeoUIEntry
         .InputInt(100f, $"潜艇清单：剩余背包空格警告", () => ref C.UIWarningDepSlotNum.ValidateRange(2, 1000))
         .InputInt(100f, $"潜艇清单：剩余青磷水警告", () => ref C.UIWarningDepTanksNum.ValidateRange(20, 1000))
         .InputInt(100f, $"潜艇清单：剩余修理材料警告", () => ref C.UIWarningDepRepairNum.ValidateRange(5, 1000))
-        .InputInt(100f, $"Both lists: remaining gil warning", () => ref C.MinGilDisplay)
+        .InputInt(100f, $"两个清单：剩余金币警告", () => ref C.MinGilDisplay)
 
         .Section("传送设置")
         .Widget(() => ImGuiEx.Text("需要安装 Lifestream 插件"))

@@ -22,7 +22,7 @@ public sealed unsafe class UserInterface : NeoUIEntry
         .Checkbox("在状态栏仅显示最高优先级图标", () => ref C.StatusBarMSI)
         .SliderInt(120f, "状态栏图标大小", () => ref C.StatusBarIconWidth, 32, 128)
         .Checkbox("游戏启动时开启 AutoRetainer 窗口", () => ref C.DisplayOnStart)
-        .Checkbox("Open UI at plugin start", () => ref C.WindowDefaultOpen)
+        .Checkbox("插件启动时打开界面", () => ref C.WindowDefaultOpen)
         //.Checkbox("Skip item sell/trade confirmation while plugin is active", () => ref C.SkipItemConfirmations)
         .Checkbox("启用标题界面按钮（需重启插件）", () => ref C.UseTitleScreenButton)
         .Checkbox("隐藏角色搜索", () => ref C.NoCharaSearch)

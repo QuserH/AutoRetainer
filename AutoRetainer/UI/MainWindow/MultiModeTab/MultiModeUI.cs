@@ -67,7 +67,7 @@ internal static unsafe class MultiModeUI
                     MultiMode.Relog(data, out _, RelogReason.ConfigGUI);
                 }
             }
-            if(ImGuiEx.HoveredAndClicked("Left click - relog to this character\nRight click - open quick travel window", ImGuiMouseButton.Right))
+            if(ImGuiEx.HoveredAndClicked("左键点击 - 重新登录此角色\n右键点击 - 打开快速传送窗口", ImGuiMouseButton.Right))
             {
                 if(C.MultiDisableOnRelog)
                 {
@@ -157,8 +157,8 @@ internal static unsafe class MultiModeUI
             ImGui.SameLine(0, 0);
             List<(bool, string)> texts = [
                 (data.Gil < C.UIWarningGil, $"G: {Utils.FormatGil(data.Gil)}"),
-                (data.Ventures < C.UIWarningRetVentureNum, $"V: {data.Ventures}"), 
-                (data.InventorySpace < C.UIWarningRetSlotNum, $"I: {data.InventorySpace}")
+                (data.Ventures < C.UIWarningRetVentureNum, $"探险币: {data.Ventures}"),
+                (data.InventorySpace < C.UIWarningRetSlotNum, $"背包剩余: {data.InventorySpace}")
                 ];
             if(C.CharEqualize && MultiMode.Enabled)
             {

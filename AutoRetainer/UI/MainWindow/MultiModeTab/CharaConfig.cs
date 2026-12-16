@@ -67,7 +67,7 @@ public class CharaConfig
         {
             if(ImGui.CollapsingHeader("Debug"))
             {
-                if(ImGuiEx.Button("Transfer currently logged in character to this character info", enabled:data.CID != Player.CID && Player.CID != 0))
+                if(ImGuiEx.Button("将当前登录角色转移至此角色数据", enabled:data.CID != Player.CID && Player.CID != 0))
                 {
                     C.OfflineData.RemoveAll(x => x.CID == Player.CID);
                     data.CID = Player.CID;

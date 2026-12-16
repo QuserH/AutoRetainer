@@ -827,7 +827,7 @@ public static unsafe class Utils
                 }
                 else if(Utils.ItemsBannedFromDiscarding.Contains(slot->ItemId))
                 {
-                    DuoLog.Warning($"Requested discard of slot {type}[{slotIndex}], item {ExcelItemHelper.GetName(expectedItem)}, is protected by default, can not discard");
+                    DuoLog.Warning($"请求丢弃槽位 {type}[{slotIndex}] 中的物品 {ExcelItemHelper.GetName(expectedItem)} 默认受保护，无法丢弃");
                 }
                 else
                 {

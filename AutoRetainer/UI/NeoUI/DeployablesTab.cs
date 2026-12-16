@@ -34,7 +34,7 @@ public class DeployablesTab : NeoUIEntry
         .Checkbox($"存取探险控制面板时重新派遣船只", () => ref C.SubsAutoResend2)
         .Checkbox($"在重新派遣之前完成所有船只的结算", () => ref C.FinalizeBeforeResend)
         .Checkbox($"在派遣界面隐藏飞空艇", () => ref C.HideAirships)
-        .Checkbox("Show characters that don't have any deployables", () => ref C.ShowAllInWorkshop)
+        .Checkbox("显示没有远航探索的角色", () => ref C.ShowAllInWorkshop)
 
         .Section("计划设置")
         .Widget(SubmarineUnlockPlanUI.DrawButtonText, x =>
@@ -159,7 +159,7 @@ public class DeployablesTab : NeoUIEntry
                         name = $"{name}.csv";
                     }
                     Utils.WriteCsv(name, headers, data);
-                }, title: "Save as...", fileTypes: [("Comma-separated values", ["csv"])], save: true);
+                }, title: "另存为...", fileTypes: [("逗号分隔值", ["csv"])], save: true);
             }
         });
     }
@@ -437,19 +437,19 @@ public class DeployablesTab : NeoUIEntry
             Copy(EzConfig.DefaultSerializationFactory.Serialize(C.LevelAndPartsData));
         }
         ImGui.SameLine();
-        if(ImGuiEx.IconButton(FontAwesomeIcon.Paste, "Paste Override"))
+        if(ImGuiEx.IconButton(FontAwesomeIcon.Paste, "粘贴覆盖"))
         {
             try
             {
                 var result = EzConfig.DefaultSerializationFactory.Deserialize<List<LevelAndPartsData>>(Paste());
                 if(result == null || result.ContainsNull())
                 {
-                    Notify.Error("Invalid data");
+                    Notify.Error("数据无效");
                 }
                 else
                 {
                     C.LevelAndPartsData = result;
-                    Notify.Success("Pasted successfully");
+                    Notify.Success("粘贴成功");
                 }
             }
             catch(Exception e)

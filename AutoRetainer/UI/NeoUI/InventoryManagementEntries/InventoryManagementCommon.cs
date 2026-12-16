@@ -48,7 +48,7 @@ public unsafe class InventoryManagementCommon
         }
         ImGuiEx.Tooltip("按住 CTRL 并点击");
         ImGui.SameLine();
-        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Trash, "Clear list", ImGuiEx.Ctrl))
+        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Trash, "清空列表", ImGuiEx.Ctrl))
         {
             for(var i = itemList.Count - 1; i >= 0; i--)
             {

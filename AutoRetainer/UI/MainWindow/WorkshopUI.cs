@@ -61,7 +61,7 @@ internal static unsafe class WorkshopUI
                     MultiMode.Relog(data, out _, RelogReason.ConfigGUI);
                 }
             }
-            if(ImGuiEx.HoveredAndClicked("Left click - relog to this character\nRight click - open quick travel window", ImGuiMouseButton.Right))
+            if(ImGuiEx.HoveredAndClicked("左键点击 - 重新登录此角色\n右键点击 - 打开快速传送窗口", ImGuiMouseButton.Right))
             {
                 if(C.MultiDisableOnRelog)
                 {
@@ -99,7 +99,7 @@ internal static unsafe class WorkshopUI
                 ImGui.PushFont(UiBuilder.IconFont);
                 ImGuiEx.TextV(ImGuiColors.DalamudViolet, FontAwesomeIcon.ShopSlash.ToIconString());
                 ImGui.PopFont();
-                ImGuiEx.Tooltip($"There are no submarines registered or detected on this character");
+                ImGuiEx.Tooltip($"此角色没有登记或检测到潜水艇");
                 ImGui.SameLine(0, 3);
             }
 
@@ -197,9 +197,9 @@ internal static unsafe class WorkshopUI
             ImGui.SameLine(0, 0);
             List<(bool, string)> texts = [
                 (data.Gil < C.UIWarningGil, $"G: {Utils.FormatGil(data.Gil)}"),
-                (data.RepairKits < C.UIWarningDepRepairNum, $"R: {data.RepairKits}"), 
-                (data.Ceruleum < C.UIWarningDepTanksNum, $"C: {data.Ceruleum}"), 
-                (data.InventorySpace < C.UIWarningDepSlotNum, $"I: {data.InventorySpace}")];
+                (data.RepairKits < C.UIWarningDepRepairNum, $"修理材料: {data.RepairKits}"),
+                (data.Ceruleum < C.UIWarningDepTanksNum, $"青磷水: {data.Ceruleum}"),
+                (data.InventorySpace < C.UIWarningDepSlotNum, $"背包剩余: {data.InventorySpace}")];
             overlayTexts.Add((new Vector2(ImGui.GetContentRegionMax().X - ImGui.GetStyle().FramePadding.X, rCurPos.Y + ImGui.GetStyle().FramePadding.Y), [.. texts]));
             ImGui.NewLine();
 

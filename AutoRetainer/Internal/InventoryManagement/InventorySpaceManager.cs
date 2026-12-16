@@ -40,7 +40,7 @@ public static unsafe class InventorySpaceManager
             }
             if(Utils.ItemsBannedFromSelling.Contains(Task.ItemID))
             {
-                DuoLog.Warning($"Item {Task} is protected by default and won't be sold.");
+                DuoLog.Warning($"物品 {Task} 默认受保护，不会被出售。");
                 return true;
             }
             var slot = inv->Items[Task.Slot];

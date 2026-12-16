@@ -89,9 +89,9 @@ public class EntrustManager : InventoryManagementBase
             ImGui.Checkbox("仅限手动执行", ref selectedPlan.ManualPlan);
             ImGuiEx.HelpMarker("将此计划标记为仅限手动执行。此计划只会在手动点击 \"存放物品\" 按钮时执行，绝不会自动运行。");
             ImGui.Checkbox("排除存在于保护清单中的物品", ref selectedPlan.ExcludeProtected);
-            ImGuiEx.Checkbox("Make this plan forced", ref selectedPlan.Forced, !selectedPlan.ManualPlan);
+            ImGuiEx.Checkbox("将此计划设为强制执行", ref selectedPlan.Forced, !selectedPlan.ManualPlan);
             if(selectedPlan.ManualPlan) selectedPlan.Forced = false;
-            ImGuiEx.HelpMarker("Any forced plan will automatically run on ALL retainers after main plan (if exists). Manual plans can not be made forced.");
+            ImGuiEx.HelpMarker("所有强制执行计划都会在主计划（若有）之后自动对所有雇员运行。手动计划不能设为强制执行。");
             ImGui.Separator();
             ImGuiEx.TreeNodeCollapsingHeader($"按类别存放（已选 {selectedPlan.EntrustCategories.Count} 项）###ecats", () =>
             {
@@ -178,9 +178,9 @@ public class EntrustManager : InventoryManagementBase
                 }
             });
 
-            ImGuiEx.TreeNodeCollapsingHeader($"Blacklist individual items ({selectedPlan.ExcludeItems.Count} selected)###eitems", () =>
+            ImGuiEx.TreeNodeCollapsingHeader($"排除单个物品（已选 {selectedPlan.ExcludeItems.Count} 项）###eitems", () =>
             {
-                ImGuiEx.TextWrapped("These items will be excluded from entrusting, even if they are found among selected categories, items or duplicates.");
+                ImGuiEx.TextWrapped("即使这些物品出现在所选类别、物品或重复物品中，也会被排除在存放之外。");
                 InventoryManagementCommon.DrawListNew(
                     itemId => selectedPlan.ExcludeItems.Add(itemId),
                     itemId => selectedPlan.ExcludeItems.Remove(itemId),

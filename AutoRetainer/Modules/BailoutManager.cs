@@ -80,7 +80,7 @@ internal static unsafe class BailoutManager
                 if(isNotPostprocessing && AddonOpenedAt.TryGetValue(x.Name, out var value) && value != 0 && Environment.TickCount64 - value > x.Timeout.TotalMilliseconds)
                 {
                     Utils.CleanupOperations();
-                    var str = $"UI stuck during multi mode ({x}). Cleaning up operations and trying to resume.\nAddon: {(addon == null ? "Null" : $"ID: {addon->Id} {addon->NameString}, visible: {addon->IsVisible}, ready: {addon->IsReady()}")}";
+                    var str = $"多角色模式的界面操作卡住（{x}）。正在清理当前操作并尝试恢复。\n附加界面：{(addon == null ? "Null" : $"ID: {addon->Id} {addon->NameString}, visible: {addon->IsVisible}, ready: {addon->IsReady()}")}";
                     if(addon != null && addon->IsReady())
                     {
                         if(addon->NameString == "SelectYesno") str += $"\nPrompt: {new AddonMaster.SelectYesno(addon).Text}";

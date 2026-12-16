@@ -100,7 +100,7 @@ public static unsafe class RetainerConfig
             ImGuiEx.SetNextItemWidthScaled(200f);
             ImGui.InputInt($"百分比, %", ref adata.WithdrawGilPercent.ValidateRange(1, 100), 1, 10);
         }
-        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Copy, "Copy gil settings to..."))
+        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Copy, "复制金币设置到..."))
         {
             ImGui.OpenPopup($"CopyGilSettingsTo");
         }

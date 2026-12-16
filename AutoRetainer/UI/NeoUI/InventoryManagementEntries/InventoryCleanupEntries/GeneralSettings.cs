@@ -40,7 +40,7 @@ public class GeneralSettings : InventoryManagementBase
             .Checkbox($"允许从兵装库出售/丢弃物品", () => ref InventoryCleanupCommon.SelectedPlan.AllowSellFromArmory)
             .Checkbox("多角色模式下将符合条件的物品放入置衣柜", () => ref InventoryCleanupCommon.SelectedPlan.EnableCabinetAutoDelivery, "不在置衣柜中的物品将被放入其中。符合条件的物品也将被排除在丢弃、分解、存放至雇员或上交大国防联军之外（仅在多角色模式运行时）。此操作将在多角色模式专家交付之前触发。")
             .Indent()
-            .Checkbox("Only deliver non-gear items", () => ref InventoryCleanupCommon.SelectedPlan.CabinetOnlyNonGear, help:"Items that actually have stats won't be deposited into armoire")
+            .Checkbox("仅交付非装备物品", () => ref InventoryCleanupCommon.SelectedPlan.CabinetOnlyNonGear, help:"实际带有属性数值的物品不会存入置衣柜")
             .Unindent()
             .Checkbox("多角色模式下将符合条件的物品放入投影柜（需要 Glamour Log 插件）", () => ref InventoryCleanupCommon.SelectedPlan.EnableMirageAutoDelivery)
             .Checkbox($"演示模式", () => ref InventoryCleanupCommon.SelectedPlan.IMDry, "不实际出售/丢弃物品，仅在聊天窗口显示哪些物品将被处理")

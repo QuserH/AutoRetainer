@@ -69,10 +69,23 @@ jobs:
         if: env.UPSTREAM_CHANGED == 'true'
         shell: pwsh
         run: |
-          git merge upstream/master --no-edit -X theirs
+          # Note: 冲突必须人工审核，补丁失配必须中止 — 见 .agents/notes/implemented/bug-fix/2026-12-17-sync-conflict-and-localization.md
+          # 不要自动按上游解决冲突：有冲突就停下来人工审核并同步到 master 后再重跑。
+          git merge upstream/master --no-edit
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::Upstream merge has conflicts. Resolve them manually and push to master before re-running."
+            git diff --name-only --diff-filter=U | ForEach-Object { Write-Output "  conflict: $_" }
+            exit 1
+          }
           python -m pip install --quiet opencc-python-reimplemented
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/localize.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/patch_cn.py
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::Localization patches did not match. Fix tools/patch_cn.py before re-running the sync."
+            exit 1
+          }
           git add AutoRetainer tools
           if (git diff --cached --quiet) {
             Write-Output "Localization produced no tracked changes."
@@ -142,6 +155,19 @@ jobs:
           $pushBuild = "${{ github.event_name }}" -eq "push"
           $shouldBuild = $manualBuild -or $pushBuild -or ($env:UPSTREAM_CHANGED -eq "true")
           "SHOULD_BUILD=$($shouldBuild.ToString().ToLowerInvariant())" >> $env:GITHUB_ENV
+
+      - name: Reapply localization and build fixes
+        if: env.SHOULD_BUILD == 'true'
+        shell: pwsh
+        run: |
+          # push / 手动构建时不会经过上面的上游合并步骤，这里幂等重放一次。
+          python tools/localize.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/patch_cn.py
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::Localization patches did not match. Fix tools/patch_cn.py before building."
+            exit 1
+          }
 
       - name: Download Dalamud SDK (CN)
         if: env.SHOULD_BUILD == 'true'

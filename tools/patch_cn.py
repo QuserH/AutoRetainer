@@ -143,11 +143,7 @@ PATCHES = [
         "new": "                                BlockInteraction(0);\n                                if(!Relog(null, out var error, RelogReason.MultiMode))",
     },
     # ============ 国服青磷水购买与传送后入屋修复（业务逻辑） ============
-    {
-        "file": r"AutoRetainer\Scheduler\Tasks\TaskRecursivelyBuyFuel.cs",
-        "old": '                if(m.IsAddonReady && m.Text.ContainsAny(StringComparison.OrdinalIgnoreCase, "ceruleum", "青燐水バレル", "Erdseim", "céruleum"))',
-        "new": '                if(m.IsAddonReady && m.Text.ContainsAny(StringComparison.OrdinalIgnoreCase, "ceruleum", "青燐水バレル", "青磷水", "青燐水", "Erdseim", "céruleum"))',
-    },
+    # 上游已改用 Lang.FuelPurchaseConfirm 从游戏表读取青磷水文本，无需额外补丁。
     {
         "file": r"AutoRetainer\Scheduler\Tasks\TaskRecursivelyBuyFuel.cs",
         "old": '                var remaining = ignoreMax?(int)Utils.GetAmountThatCanFit(Utils.PlayerInvetories, 10155, false, out _):(C.AutoFuelPurchaseMax - playerHas);',
@@ -176,8 +172,13 @@ PATCHES = [
     # ============ 远征与军票兑换界面 ============
     {
         "file": r"AutoRetainer\UI\MainWindow\MultiModeTab\MultiModeUI.cs",
-        "old": '            List<(bool, string)> texts = [(data.Ventures < C.UIWarningRetVentureNum, $"V: {data.Ventures}"), (data.InventorySpace < C.UIWarningRetSlotNum, $"I: {data.InventorySpace}")];',
-        "new": '            List<(bool, string)> texts = [(data.Ventures < C.UIWarningRetVentureNum, $"探险币: {data.Ventures}"), (data.InventorySpace < C.UIWarningRetSlotNum, $"背包剩余: {data.InventorySpace}")];',
+        "old": '                (data.Ventures < C.UIWarningRetVentureNum, $"V: {data.Ventures}"),',
+        "new": '                (data.Ventures < C.UIWarningRetVentureNum, $"探险币: {data.Ventures}"),',
+    },
+    {
+        "file": r"AutoRetainer\UI\MainWindow\MultiModeTab\MultiModeUI.cs",
+        "old": '                (data.InventorySpace < C.UIWarningRetSlotNum, $"I: {data.InventorySpace}")',
+        "new": '                (data.InventorySpace < C.UIWarningRetSlotNum, $"背包剩余: {data.InventorySpace}")',
     },
     {
         "file": r"AutoRetainer\Lang.cs",
@@ -186,8 +187,18 @@ PATCHES = [
     },
     {
         "file": r"AutoRetainer\UI\MainWindow\WorkshopUI.cs",
-        "old": '            List<(bool, string)> texts = [(data.RepairKits < C.UIWarningDepRepairNum, $"R: {data.RepairKits}"), (data.Ceruleum < C.UIWarningDepTanksNum, $"C: {data.Ceruleum}"), (data.InventorySpace < C.UIWarningDepSlotNum, $"I: {data.InventorySpace}")];',
-        "new": '            List<(bool, string)> texts = [(data.RepairKits < C.UIWarningDepRepairNum, $"修理材料: {data.RepairKits}"), (data.Ceruleum < C.UIWarningDepTanksNum, $"青磷水: {data.Ceruleum}"), (data.InventorySpace < C.UIWarningDepSlotNum, $"背包剩余: {data.InventorySpace}")];',
+        "old": '                (data.RepairKits < C.UIWarningDepRepairNum, $"R: {data.RepairKits}"),',
+        "new": '                (data.RepairKits < C.UIWarningDepRepairNum, $"修理材料: {data.RepairKits}"),',
+    },
+    {
+        "file": r"AutoRetainer\UI\MainWindow\WorkshopUI.cs",
+        "old": '                (data.Ceruleum < C.UIWarningDepTanksNum, $"C: {data.Ceruleum}"),',
+        "new": '                (data.Ceruleum < C.UIWarningDepTanksNum, $"青磷水: {data.Ceruleum}"),',
+    },
+    {
+        "file": r"AutoRetainer\UI\MainWindow\WorkshopUI.cs",
+        "old": '                (data.InventorySpace < C.UIWarningDepSlotNum, $"I: {data.InventorySpace}")];',
+        "new": '                (data.InventorySpace < C.UIWarningDepSlotNum, $"背包剩余: {data.InventorySpace}")];',
     },
     {
         "file": r"AutoRetainer\UI\NeoUI\InventoryManagementEntries\GCDeliveryEntries\ExchangeLists.cs",
@@ -226,8 +237,8 @@ PATCHES = [
     },
     {
         "file": r"AutoRetainer\UI\NeoUI\DeployablesTab.cs",
-        "old": '                }, title: "Save as...", fileTypes: [("Comma-separated values", ["csv"])], save:true);',
-        "new": '                }, title: "另存为...", fileTypes: [("逗号分隔值", ["csv"])], save:true);',
+        "old": '                }, title: "Save as...", fileTypes:',
+        "new": '                }, title: "另存为...", fileTypes:',
     },
     {
         "file": r"AutoRetainer\UI\NeoUI\DeployablesTab.cs",
@@ -559,8 +570,8 @@ PATCHES = [
     # ============ randomized GC delay configuration ============
     {
         "file": r"AutoRetainer\PluginData\Config.cs",
-        "old": "    public int FullAutoGCDeliveryDeliverOnVentureLessThan = 50;\n    public bool VendorItemAfterVoyage = false;",
-        "new": "    public int FullAutoGCDeliveryDeliverOnVentureLessThan = 50;\n    public float GCHandinDelayMinSeconds = 0;\n    public float GCHandinDelayMaxSeconds = 0;\n    public float GCExchangeDelayMinSeconds = 0;\n    public float GCExchangeDelayMaxSeconds = 0;\n    public bool VendorItemAfterVoyage = false;",
+        "old": "    public int FullAutoGCDeliveryDeliverOnVentureLessThan = 50;\n    public bool FullAutoGCDeliveryDeliverOnCeruleumExhaust = false;\n    public int FullAutoGCDeliveryDeliverOnCeruleumLessThan = 400;\n    public int FullAutoGCDeliveryDeliverOnFcPointsLessThan = 5000;\n    public bool FullAutoGCDeliveryBuyBuffFCAction = false;\n    public bool VendorItemAfterVoyage = false;",
+        "new": "    public int FullAutoGCDeliveryDeliverOnVentureLessThan = 50;\n    public bool FullAutoGCDeliveryDeliverOnCeruleumExhaust = false;\n    public int FullAutoGCDeliveryDeliverOnCeruleumLessThan = 400;\n    public int FullAutoGCDeliveryDeliverOnFcPointsLessThan = 5000;\n    public float GCHandinDelayMinSeconds = 0;\n    public float GCHandinDelayMaxSeconds = 0;\n    public float GCExchangeDelayMinSeconds = 0;\n    public float GCExchangeDelayMaxSeconds = 0;\n    public bool FullAutoGCDeliveryBuyBuffFCAction = false;\n    public bool VendorItemAfterVoyage = false;",
     },
     {
         "file": r"AutoRetainer\UI\NeoUI\InventoryManagementEntries\GCDeliveryEntries\GeneralSettings.cs",
@@ -590,8 +601,13 @@ PATCHES = [
     },
     {
         "file": r"AutoRetainer\UI\NeoUI\InventoryManagementEntries\GCDeliveryEntries\GeneralSettings.cs",
-        "old": "                var cnt = C.OfflineData.Count(x => x.NoFcBuffUse);\n                ImGuiEx.Text($\"{(cnt > 0 ? $\"{cnt} character(s) are excluded from buff item usage. \" : \"\")} Navigate to \\\"Functions, Exclusions, Order\\\" section to exclude a character.\");",
-        "new": "                var cnt = C.OfflineData.Count(x => x.NoFcBuffUse);\n                ImGuiEx.Text($\"{(cnt > 0 ? $\"已排除 {cnt} 个角色使用部队军票加成。\" : \"\")}可在“功能、排除与排序”区块中排除角色。\");",
+        "old": "                    var cnt = C.OfflineData.Count(x => x.NoFcBuffUse);\n                    ImGuiEx.Text($\"{(cnt > 0 ? $\"{cnt} character(s) are excluded from buff item usage. \" : \"\")} Navigate to \\\"Functions, Exclusions, Order\\\" section to exclude a character.\");",
+        "new": "                    var cnt = C.OfflineData.Count(x => x.NoFcBuffUse);\n                    ImGuiEx.Text($\"{(cnt > 0 ? $\"已排除 {cnt} 个角色使用部队增益。\" : \"\")}可在“功能、排除与排序”区域中排除角色。\");",
+    },
+    {
+        "file": r"AutoRetainer\UI\NeoUI\InventoryManagementEntries\GCDeliveryEntries\GeneralSettings.cs",
+        "old": "                    var cnt = C.OfflineData.Count(x => x.DisallowedFromBuffPurchase);\n                    ImGuiEx.Text($\"{(cnt > 0 ? $\"{cnt} character(s) are excluded from buff item purchase. \" : \"\")} Navigate to \\\"Functions, Exclusions, Order\\\" section to exclude a character.\");",
+        "new": "                    var cnt = C.OfflineData.Count(x => x.DisallowedFromBuffPurchase);\n                    ImGuiEx.Text($\"{(cnt > 0 ? $\"已排除 {cnt} 个角色购买部队增益。\" : \"\")}可在“功能、排除与排序”区域中排除角色。\");",
     },
     {
         "file": r"AutoRetainer\UI\NeoUI\MultiModeEntries\MultiModeDeployables.cs",
@@ -825,6 +841,17 @@ PATCHES = [
         "old": "Drag this selector to other selectors to set their values to the same",
         "new": "拖动此选项到其他同类选项，可快速复制当前设置",
     },
+    # ============ 上游 c32b728 已引用但 AutoRetainerAPI 尚未同步的字段 ============
+    {
+        "file": r"AutoRetainerAPI\AutoRetainerAPI\Configuration\EntrustPlan.cs",
+        "old": "    public bool ExcludeProtected = false;\n}",
+        "new": "    public bool ExcludeProtected = false;\n    public List<uint> ExcludeItems = [];\n    public bool Forced = false;\n}",
+    },
+    {
+        "file": r"AutoRetainerAPI\AutoRetainerAPI\Configuration\InventoryManagementSettings.cs",
+        "old": "    public bool EnableCabinetAutoDelivery = false;\n    public bool EnableMirageAutoDelivery = false;",
+        "new": "    public bool EnableCabinetAutoDelivery = false;\n    public bool EnableMirageAutoDelivery = false;\n    public bool CabinetOnlyNonGear = false;",
+    },
 ]
 
 LOCALIZATION_REFINEMENTS = [
@@ -845,7 +872,7 @@ LOCALIZATION_REFINEMENTS = [
     (r"AutoRetainer\UI\Overlays\MultiModeOverlay.cs", '$"Single pass MultiMode enabled.\\nCharacters processed:\\n{MultiMode.SingleMultiMode?.Select(x => $"- {Censor.Character(x)}").Print("\\n")} \\n\\nLeft click - open AutoRetainer. \\nRight click - convert to regular Multi Mode."', '$"单轮多角色模式已启用。\\n待处理角色：\\n{MultiMode.SingleMultiMode?.Select(x => $"- {Censor.Character(x)}").Print("\\n")}\\n\\n左键点击 - 打开 AutoRetainer\\n右键点击 - 转为常规多角色模式"'),
     (r"AutoRetainer\UI\Overlays\MultiModeOverlay.cs", '$"Night mode enabled. \\nLeft click - open AutoRetainer. \\nRight click - disable."', '"夜间模式已启用。\\n左键点击 - 打开 AutoRetainer\\n右键点击 - 禁用夜间模式"'),
     (r"AutoRetainer\Helpers\Utils.cs", '$"Insufficient fuel. To ensure stable operation, you must have 30 or more ceruleum tanks, this is a hard requirement. You have only {fuelInInventory} ceruleum tanks. Please replenish your fuel. Character excluded from submarines."', '$"青磷水不足。为保证流程稳定，背包中至少需要 30 个青磷水；当前只有 {fuelInInventory} 个。请补充青磷水。该角色已停止处理潜水艇。"'),
-    (r"AutoRetainer\Modules\BailoutManager.cs", '$"UI stuck during multi mode ({x}). Cleaning up operations and trying to resume."', '$"多角色模式的界面操作卡住（{x}）。正在清理当前操作并尝试恢复。"'),
+    (r"AutoRetainer\Modules\BailoutManager.cs", '$"UI stuck during multi mode ({x}). Cleaning up operations and trying to resume.\\nAddon: ', '$"多角色模式的界面操作卡住（{x}）。正在清理当前操作并尝试恢复。\\n附加界面：'),
     (r"AutoRetainer\Modules\BailoutManager.cs", '"Stuck character select encountered. Retrying login..."', '"角色选择界面卡住，正在重新尝试登录……"'),
     (r"AutoRetainer\Modules\BailoutManager.cs", '"Disconnected. Trying to log back in..."', '"连接已断开，正在尝试重新登录……"'),
     (r"AutoRetainer\Modules\BailoutManager.cs", '"You need to restart your game to continue playing."', '"登录会话已失效，需要重启游戏才能继续。"'),

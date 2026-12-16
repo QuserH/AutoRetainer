@@ -57,7 +57,7 @@ public class CharaOrder : NeoUIEntry
                     ImGui.SameLine();
 
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Tape, ref chr.DisallowedFromBuffPurchase, color: !C.FullAutoGCDeliveryBuyBuffFCAction ? ImGuiColors.DalamudRed : ImGuiColors.TankBlue, inverted: true);
-                    ImGuiEx.Tooltip("Allow this character to buy FC buffs");
+                    ImGuiEx.Tooltip("允许此角色购买部队增益");
                     if(!C.FullAutoGCDeliveryBuyBuffFCAction) ImGuiEx.Tooltip(EColor.RedBright, $"你必须同时在全局设置中启用此功能，它才能生效。");
                     ImGuiEx.DragDropRepopulate("EnFcBuf2", chr.DisallowedFromBuffPurchase, ref chr.DisallowedFromBuffPurchase);
 

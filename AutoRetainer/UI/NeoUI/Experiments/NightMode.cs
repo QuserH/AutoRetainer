@@ -18,6 +18,6 @@ internal class NightMode : ExperimentUIEntry
         ImGui.Checkbox("在夜间模式下处理派遣", ref C.NightModeDeployables);
         ImGui.Checkbox("使夜间模式状态持久化", ref C.NightModePersistent);
         ImGui.Checkbox("使关机指令改为启动夜间模式而非关闭游戏", ref C.ShutdownMakesNightMode);
-        ImGui.Checkbox("Auto-activate temporary night mode when workstation is locked", ref C.NightModeAutoWsLocked);
+        ImGui.Checkbox("工作台锁定时自动启用临时夜间模式", ref C.NightModeAutoWsLocked);
     }
 }

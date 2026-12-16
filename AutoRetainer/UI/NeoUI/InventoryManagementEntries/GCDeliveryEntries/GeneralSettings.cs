@@ -53,10 +53,10 @@ public sealed unsafe class GeneralSettings : InventoryManagementBase
         .InputInt(150f, "触发筹备的剩余探险币数量 (小于或等于)", () => ref C.FullAutoGCDeliveryDeliverOnVentureLessThan)
         .Unindent()
 
-        .Checkbox("Trigger on ceruleum tanks and FC seals exhaustion", () => ref C.FullAutoGCDeliveryDeliverOnCeruleumExhaust, "This may cause situation where you will just go to GC exchange every login.")
+        .Checkbox("青磷水与部队军票耗尽时触发", () => ref C.FullAutoGCDeliveryDeliverOnCeruleumExhaust, "这可能导致每次登录都会直接前往军队兑换。")
         .Indent()
-        .InputInt(150f, "Ceruleum tanks remaining to trigger delivery, less or equal", () => ref C.FullAutoGCDeliveryDeliverOnCeruleumLessThan)
-        .InputInt(150f, "FC points remaining to trigger delivery, less or equal", () => ref C.FullAutoGCDeliveryDeliverOnFcPointsLessThan)
+        .InputInt(150f, "触发筹备的剩余青磷水数量（小于或等于）", () => ref C.FullAutoGCDeliveryDeliverOnCeruleumLessThan)
+        .InputInt(150f, "触发筹备的剩余部队军票数量（小于或等于）", () => ref C.FullAutoGCDeliveryDeliverOnFcPointsLessThan)
         .Unindent()
 
         .Checkbox("优先使用军票加成票券，如果可用的话", () => ref C.FullAutoGCDeliveryUseBuffItem)
@@ -86,17 +86,17 @@ public sealed unsafe class GeneralSettings : InventoryManagementBase
                         ImGuiEx.Checkbox($"排除 {Data.NameWithWorldCensored}", ref Data.NoFcBuffUse);
                     }
                     var cnt = C.OfflineData.Count(x => x.NoFcBuffUse);
-                    ImGuiEx.Text($"{(cnt > 0 ? $"{cnt} character(s) are excluded from buff item usage. " : "")} Navigate to \"Functions, Exclusions, Order\" section to exclude a character.");
+                    ImGuiEx.Text($"{(cnt > 0 ? $"已排除 {cnt} 个角色使用部队增益。" : "")}可在“功能、排除与排序”区域中排除角色。");
                 }
-                ImGui.Checkbox("Buy buff if needed", ref C.FullAutoGCDeliveryBuyBuffFCAction);
+                ImGui.Checkbox("如有需要则购买增益", ref C.FullAutoGCDeliveryBuyBuffFCAction);
                 ImGui.Indent();
                 {
                     if(Data != null)
                     {
-                        ImGuiEx.Checkbox($"Exclude {Data.NameWithWorldCensored} from buff purchase", ref Data.DisallowedFromBuffPurchase);
+                        ImGuiEx.Checkbox($"排除 {Data.NameWithWorldCensored}，不为其购买增益", ref Data.DisallowedFromBuffPurchase);
                     }
                     var cnt = C.OfflineData.Count(x => x.DisallowedFromBuffPurchase);
-                    ImGuiEx.Text($"{(cnt > 0 ? $"{cnt} character(s) are excluded from buff item purchase. " : "")} Navigate to \"Functions, Exclusions, Order\" section to exclude a character.");
+                    ImGuiEx.Text($"{(cnt > 0 ? $"已排除 {cnt} 个角色购买部队增益。" : "")}可在“功能、排除与排序”区域中排除角色。");
                 }
                 ImGui.Unindent();
                 ImGui.Unindent();
